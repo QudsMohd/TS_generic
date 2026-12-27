@@ -35,3 +35,12 @@ for (const answer of answers) {
     console.log("not a post");
   }
 }
+
+
+function isPost(value: unknown): value is Post {
+  return (
+    typeof value === "object" && value !== null && "id" in value &&
+    typeof value.id === "number" && "title" in value &&
+    typeof value.title === "string"
+  );
+}

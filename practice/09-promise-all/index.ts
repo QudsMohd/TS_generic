@@ -10,6 +10,10 @@
 // Leanne Graham
 // 11 of 20
 
+
+
+
+
 const API = "https://jsonplaceholder.typicode.com";
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(API + path);
@@ -24,6 +28,25 @@ interface Todo { id: number; completed: boolean; }
 
 // Write async function loadDashboard(userId: number): Promise<Dashboard>
 // Dashboard has: name (text), total (number), done (number).
+
+interface Dashboard {
+  name: string;
+  total: number; 
+  done: number;
+}
+
+async function loadDashboard(id:number):Promise<Dashboard> {
+  const response= await Promise.all([
+    getJson<User>(`/users/${id}`),
+    getJson<Todo[]>(`/users/${id}/todos`)]);
+
+    return {
+      name: response[0].name,
+      total: response[1].length,
+      done: response[1].filter((t) => t.completed).length,
+    }
+}
+
 
 const dashboard = await loadDashboard(1);
 

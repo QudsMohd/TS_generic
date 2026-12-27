@@ -18,6 +18,9 @@ const posts: Post[] = [{ id: 1, title: "Hello" }, { id: 2, title: "News" }];
 const users: User[] = [{ id: 7, name: "Ana" }];
 
 // Write the generic function findById here.
+function findById<T extends { id: number }>(items: T[], id: number): T | undefined {
+    return items.find((item) => item.id === id);
+}
 
 console.log(findById(posts, 2)?.title);
 console.log(findById(users, 7)?.name);
